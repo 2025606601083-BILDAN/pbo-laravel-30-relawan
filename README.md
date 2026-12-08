@@ -102,19 +102,19 @@ di project ini**, dan **contoh nyatanya**.
 | No. | Materi PBO | Class | Letak File |
 | --- | --- | --- | --- |
 | 1 | Class & Object | `Posko`, `Relawan`, `Keahlian`, `Bantuan`, `Distribusi`, `User` | `app/Models/*.php` |
-| 2 | Enkapsulasi | `ReliefResource` | `app/Domain/ReliefResource.php` |
+| 2 | Encapsulation | `ReliefResource` | `app/Domain/ReliefResource.php` |
 | 3 | Inheritance | `MedicalAid`, `FoodSupply`, `LogistikAid` extends `ReliefResource` | `app/Domain/MedicalAid.php`, `app/Domain/FoodSupply.php`, `app/Domain/LogistikAid.php` |
-| 4 | Polimorfisme | `hitungKebutuhan()` di `MedicalAid`, `FoodSupply`, `LogistikAid` | `app/Domain/MedicalAid.php`, `app/Domain/FoodSupply.php`, `app/Domain/LogistikAid.php` |
+| 4 | Polymorphism | `hitungKebutuhan()` di `MedicalAid`, `FoodSupply`, `LogistikAid` | `app/Domain/MedicalAid.php`, `app/Domain/FoodSupply.php`, `app/Domain/LogistikAid.php` |
 | 5 | Abstract Class | `abstract class ReliefResource` | `app/Domain/ReliefResource.php` |
 | 6 | Interface | `DispatchableInterface` | `app/Domain/DispatchableInterface.php` |
-| 7 | Konstruktor | `ReliefResource::__construct()`; `DistribusiController::__construct()` | `app/Domain/ReliefResource.php`; `app/Http/Controllers/DistribusiController.php` |
-| 8 | Destruktor | `ActivityLogger::__destruct()` | `app/Domain/ActivityLogger.php` |
-| 9 | Static & Final | `Statistik` (static); `final class KodeDistribusi` | `app/Domain/Statistik.php`; `app/Domain/KodeDistribusi.php` |
-| 10 | Trait | `LogsActivity` | `app/Domain/LogsActivity.php` |
+| 7 | Constructor | `ReliefResource::__construct()`; `DistribusiController::__construct()` | `app/Domain/ReliefResource.php`; `app/Http/Controllers/DistribusiController.php` |
+| 8 | Destructor | `ActivityLogger::__destruct()` | `app/Domain/ActivityLogger.php` |
+| 9 | Namespace | `App\Domain`, `App\Models`, `App\Services`, `App\Http\Controllers` | Seluruh file di `app/` |
+| 10 | Static, Final, & Trait | `Statistik` (static); `final class KodeDistribusi`; `LogsActivity` (trait) | `app/Domain/Statistik.php`; `app/Domain/KodeDistribusi.php`; `app/Domain/LogsActivity.php` |
 | 11 | Exception Handling | `StokTidakCukupException`; `DistribusiService::buatDistribusi()` (throw); `DistribusiController::store()` (try/catch) | `app/Domain/StokTidakCukupException.php`; `app/Services/DistribusiService.php`; `app/Http/Controllers/DistribusiController.php` |
-| 12 | Namespace | `App\Domain`, `App\Models`, `App\Services`, `App\Http\Controllers` | Seluruh file di `app/` |
-| 13 | Dependency Injection | `DistribusiController` menerima `DistribusiService` | `app/Http/Controllers/DistribusiController.php` |
-| 14 | MVC | Model `app/Models`, View `resources/views`, Controller `app/Http/Controllers` | `app/Models/`, `resources/views/`, `app/Http/Controllers/`, `routes/web.php` |
+| 12 | Relasi Objek & Database | `Relawan::keahlian()` (BelongsToMany); `Distribusi::posko()`, `bantuan()`, `relawan()` (BelongsTo) | `app/Models/Relawan.php`; `app/Models/Distribusi.php`; `app/Models/Posko.php`; `app/Models/Bantuan.php`; tabel pivot `relawan_keahlian` |
+| 13 | MVC & Service Layer | Model `app/Models`, View `resources/views`, Controller `app/Http/Controllers`; `DistribusiService`; DI: `DistribusiController` menerima `DistribusiService` | `app/Models/`; `resources/views/`; `app/Http/Controllers/`; `app/Services/DistribusiService.php`; `routes/web.php` |
+| 14 | Testing & Publikasi | `PboSmokeTest` (4 test lolos); commit GitHub bertahap; deploy Railway | `tests/Feature/PboSmokeTest.php`; repo GitHub; Railway |
 
 ### 1. Class & Object
 
