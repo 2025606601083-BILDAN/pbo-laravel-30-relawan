@@ -97,6 +97,25 @@ di project ini**, dan **contoh nyatanya**.
 > `app/Http/Controllers`. Materi "Static, Final & Trait" dari daftar tugas
 > dibahas pada bagian 9 (Static dan Final) dan 10 (Trait).
 
+### Pemetaan Implementasi 14 Materi PBO
+
+| No. | Materi PBO | Class | Letak File |
+| --- | --- | --- | --- |
+| 1 | Class & Object | `Posko`, `Relawan`, `Keahlian`, `Bantuan`, `Distribusi`, `User` | `app/Models/*.php` |
+| 2 | Enkapsulasi | `ReliefResource` | `app/Domain/ReliefResource.php` |
+| 3 | Inheritance | `MedicalAid`, `FoodSupply`, `LogistikAid` extends `ReliefResource` | `app/Domain/MedicalAid.php`, `app/Domain/FoodSupply.php`, `app/Domain/LogistikAid.php` |
+| 4 | Polimorfisme | `hitungKebutuhan()` di `MedicalAid`, `FoodSupply`, `LogistikAid` | `app/Domain/MedicalAid.php`, `app/Domain/FoodSupply.php`, `app/Domain/LogistikAid.php` |
+| 5 | Abstract Class | `abstract class ReliefResource` | `app/Domain/ReliefResource.php` |
+| 6 | Interface | `DispatchableInterface` | `app/Domain/DispatchableInterface.php` |
+| 7 | Konstruktor | `ReliefResource::__construct()`; `DistribusiController::__construct()` | `app/Domain/ReliefResource.php`; `app/Http/Controllers/DistribusiController.php` |
+| 8 | Destruktor | `ActivityLogger::__destruct()` | `app/Domain/ActivityLogger.php` |
+| 9 | Static & Final | `Statistik` (static); `final class KodeDistribusi` | `app/Domain/Statistik.php`; `app/Domain/KodeDistribusi.php` |
+| 10 | Trait | `LogsActivity` | `app/Domain/LogsActivity.php` |
+| 11 | Exception Handling | `StokTidakCukupException`; `DistribusiService::buatDistribusi()` (throw); `DistribusiController::store()` (try/catch) | `app/Domain/StokTidakCukupException.php`; `app/Services/DistribusiService.php`; `app/Http/Controllers/DistribusiController.php` |
+| 12 | Namespace | `App\Domain`, `App\Models`, `App\Services`, `App\Http\Controllers` | Seluruh file di `app/` |
+| 13 | Dependency Injection | `DistribusiController` menerima `DistribusiService` | `app/Http/Controllers/DistribusiController.php` |
+| 14 | MVC | Model `app/Models`, View `resources/views`, Controller `app/Http/Controllers` | `app/Models/`, `resources/views/`, `app/Http/Controllers/`, `routes/web.php` |
+
 ### 1. Class & Object
 
 **Pengertian:** *Class* adalah cetakan (blueprint) yang mendefinisikan data
