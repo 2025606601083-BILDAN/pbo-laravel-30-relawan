@@ -490,7 +490,21 @@ satu record `Bantuan` dari database menjadi object domain yang tepat
 
 ## Video Penjelasan
 
-Tautan video YouTube: [akan diisi]
+Tautan video YouTube: https://www.youtube.com/watch?v=5j6JEpSKdW0
+
+## Screenshot Aplikasi
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Data Relawan
+
+![Data Relawan](docs/screenshots/relawan.png)
+
+### Distribusi
+
+![Distribusi](docs/screenshots/distribusi.png)
 
 ## Menjalankan Test
 
